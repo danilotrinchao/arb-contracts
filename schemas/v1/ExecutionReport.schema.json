@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arb://schemas/v1/ExecutionReport",
+  "title": "ExecutionReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "eventId", "correlationId", "ts", "intentId", "status"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "eventId": { "type": "string", "minLength": 8 },
+    "correlationId": { "type": "string", "minLength": 8 },
+    "ts": { "type": "string", "format": "date-time" },
+
+    "intentId": { "type": "string", "minLength": 8 },
+
+    "status": { "type": "string", "enum": ["FILLED", "REJECTED", "FAILED"] },
+    "filledPrice": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+    "filledUsd": { "type": ["number", "null"], "minimum": 0.0 },
+    "txHash": { "type": ["string", "null"] },
+    "error": { "type": ["string", "null"] }
+  }
+}

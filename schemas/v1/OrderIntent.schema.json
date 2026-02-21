@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arb://schemas/v1/OrderIntent",
+  "title": "OrderIntent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "eventId", "correlationId", "ts", "intentId", "venue", "marketId", "side", "selection", "maxPrice", "sizeUsd", "edge", "reason"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "eventId": { "type": "string", "minLength": 8 },
+    "correlationId": { "type": "string", "minLength": 8 },
+    "ts": { "type": "string", "format": "date-time" },
+
+    "intentId": { "type": "string", "minLength": 8 },
+    "venue": { "type": "string" },
+    "marketId": { "type": "string" },
+
+    "side": { "type": "string", "enum": ["BUY", "SELL"] },
+    "selection": { "type": "string", "enum": ["YES", "NO"] },
+
+    "maxPrice": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "sizeUsd": { "type": "number", "exclusiveMinimum": 0.0 },
+
+    "edge": { "type": "number" },
+    "reason": { "type": "string" }
+  }
+}
